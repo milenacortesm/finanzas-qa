@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Household {
+  id        String       @id @default(cuid())
+  name      String
+  users     User[]
+  months    FinanceMonth[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  displayName  String
+  passwordHash String
+  role         UserRole  @default(MEMBER)
+  householdId  String
+  household    Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model FinanceMonth {
+  id          String        @id @default(cuid())
+  name        String
+  year        Int?
+  monthNumber Int?
+  householdId String
+  household   Household     @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  entries     FinanceEntry[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([householdId, name])
+}
+
+model FinanceEntry {
+  id        String       @id @default(cuid())
+  monthId   String
+  month     FinanceMonth @relation(fields: [monthId], references: [id], onDelete: Cascade)
+  owner     EntryOwner
+  section   String
+  label     String
+  amount    Float?
+  currency  String       @default("EUR")
+  notes     String?
+  sortOrder Int          @default(0)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+}
+
+enum EntryOwner {
+  ANA
+  LEO
+  SHARED
+}
