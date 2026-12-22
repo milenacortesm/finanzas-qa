@@ -1,0 +1,17 @@
+{
+  "name": "@finanzas/e2e",
+  "private": true,
+  "description": "Tests E2E de Playwright para finanzas-qa",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regresion": "playwright test --grep @regresion",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
