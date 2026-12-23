@@ -5,3 +5,6 @@ dist
 *.db-journal
 apps/api/prisma/dev.db
 apps/api/prisma/dev.db-journal
+test-results/
+playwright-report/
+blob-report/
